@@ -3,7 +3,8 @@
   "package": "com.starlight.starlighttreeexpansion.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "LeavesBlockMixin"
+    "LeavesBlockMixin",
+    "LogBlockMixin"
   ],
   "injectors": {
     "defaultRequire": 1
