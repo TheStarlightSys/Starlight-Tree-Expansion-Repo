@@ -1,6 +1,8 @@
-package com.starlight.starlighttreeexpansion.block.custom;
+package com.starlight.starlighttreeexpansion.block.util;
 
+import com.starlight.starlighttreeexpansion.StarlightTreeExpansion;
 import com.starlight.starlighttreeexpansion.block.ModBlocks;
+import com.starlight.starlighttreeexpansion.block.custom.RottingLogBlock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -9,20 +11,17 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.stream.Stream;
 
 
 public class RottingLogUtils {
 
 
-    public static HashMap<Block, Block> ROTTED_LOG_MAP = createLogMap();
+    public static HashMap<Block, Block> ROTTED_LOG_MAP = createLogMap(); //HashMap.newHashMap(0);
 
     private static HashMap<Block, Block> createLogMap() {
         HashMap<Block, Block> output = HashMap.newHashMap(26);
@@ -56,13 +55,17 @@ public class RottingLogUtils {
 
         return output;
     }
-    /*
-        turn to air, or maybe mud
-        MANGROVE_ROOTS
-        MUDDY_MANGROVE_ROOTS
 
+//    public static void INIT_MAP()
+//    {
+//        ROTTED_LOG_MAP = createLogMap();
+//    }
 
-     */
+    public static Block GET_BLOCK_FROM_MAP(Block bBlock)
+    {
+        return  ROTTED_LOG_MAP.getOrDefault(bBlock, Blocks.LAVA);
+    }
+
     //using a 1 in x random chance to transform a log into a rotting log, so a higher number means it is more likely to happen
     public static final int DRY_WEATHER_ODDS_MULTIPLIER = 64;
     public static final int WET_WEATHER_ODDS_MULTIPLIER = 4;
@@ -102,7 +105,7 @@ public class RottingLogUtils {
         baseOdds = baseOdds * (level.getWeatherData().isRaining() ? WET_WEATHER_ODDS_MULTIPLIER : DRY_WEATHER_ODDS_MULTIPLIER);
 
         //is the area crowded?
-        if(level.getBlockStates(AABB.ofSize(Vec3.atCenterOf(pos), CROWDING_RANGE_RADIUS, CROWDING_RANGE_RADIUS, CROWDING_RANGE_RADIUS))
+        if(level.getBlockStates(AABB.ofSize(Vec3.atCenterOf(pos), CROWDING_RANGE_RADIUS*2, CROWDING_RANGE_RADIUS, CROWDING_RANGE_RADIUS*2))
                 .filter(b->b.is(BlockTags.LOGS)).count() > CROWDING_THRESHOLD)
         {
             baseOdds = Math.max(baseOdds/CROWDING_ODDS_DIVIDER, 1);
