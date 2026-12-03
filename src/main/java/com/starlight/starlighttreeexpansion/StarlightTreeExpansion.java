@@ -1,6 +1,7 @@
 package com.starlight.starlighttreeexpansion;
 
 import com.starlight.starlighttreeexpansion.block.ModBlocks;
+import com.starlight.starlighttreeexpansion.block.util.RottingLogUtils;
 import com.starlight.starlighttreeexpansion.creativeModeTabs.ModCreativeModTab;
 import com.starlight.starlighttreeexpansion.entity.ModEntities;
 import com.starlight.starlighttreeexpansion.item.ModItems;
@@ -42,19 +43,21 @@ public class StarlightTreeExpansion {
         modEventBus.addListener(this::addCreative);
 
         ModBlocks.register(modEventBus);
-
         ModItems.register(modEventBus);
-
 
         ModEntities.register(modEventBus);
 
         ModCreativeModTab.register(modEventBus);
 
+
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
+
+
     }
 
     private void commonSetup(FMLCommonSetupEvent event) {
+
 
     }
 
@@ -67,5 +70,6 @@ public class StarlightTreeExpansion {
     // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
+
     }
 }

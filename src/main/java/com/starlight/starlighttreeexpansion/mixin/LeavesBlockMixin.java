@@ -22,7 +22,7 @@ public abstract class LeavesBlockMixin
 {
 
 
-    @Inject(method = "randomTick", at = @At("HEAD"))
+    @Inject(method = "randomTick", at = @At("RETURN"))
     protected void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom, CallbackInfo ci)
     {
 
@@ -42,11 +42,11 @@ public abstract class LeavesBlockMixin
         }
 
     }
-
-    @Inject(method = "isRandomlyTicking", at = @At("RETURN"), cancellable = true)
-    protected void isRandomlyTicking(BlockState state, CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(true);
-    }
+//
+//    @Inject(method = "isRandomlyTicking", at = @At("RETURN"), cancellable = true)
+//    protected void isRandomlyTicking(BlockState state, CallbackInfoReturnable<Boolean> cir) {
+//        cir.setReturnValue(true);
+//    }
 
 
 }

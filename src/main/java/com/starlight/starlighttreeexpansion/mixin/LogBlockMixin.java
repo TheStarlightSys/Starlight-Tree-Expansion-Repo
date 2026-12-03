@@ -1,10 +1,15 @@
 package com.starlight.starlighttreeexpansion.mixin;
 
 
-import com.starlight.starlighttreeexpansion.block.custom.RottingLogUtils;
+import com.starlight.starlighttreeexpansion.StarlightTreeExpansion;
+import com.starlight.starlighttreeexpansion.block.util.RottingLogUtils;
+import com.starlight.starlighttreeexpansion.tags.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -15,22 +20,28 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(BlockBehaviour.class)
-public class LogBlockMixin {
-
+public class LogBlockMixin
+{
         @Inject(method = "randomTick", at = @At("RETURN"))
         protected void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom, CallbackInfo callbackInfo) {
 
-            if(RottingLogUtils.ROTTED_LOG_MAP.containsKey(pState.getBlock()))
+            if (pState.is(ModTags.Blocks.ROTTABLE_BLOCKS)) {
 
-                if(RottingLogUtils.shouldRotProgress(pLevel, pPos, pRandom, true, pState.getValue(RotatedPillarBlock.AXIS))) {
-                    pLevel.setBlockAndUpdate(pPos, RottingLogUtils.ROTTED_LOG_MAP.get(pState.getBlock()).defaultBlockState());
+                Block newBlock = RottingLogUtils.GET_BLOCK_FROM_MAP(pState.getBlock());
+
+                if (RottingLogUtils.shouldRotProgress(pLevel, pPos, pRandom, true, pState.getValue(RotatedPillarBlock.AXIS))) {
+                    pLevel.setBlockAndUpdate(pPos, newBlock.defaultBlockState());
+                    pLevel.playSound(null, pPos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS);
+
                 }
+                //StarlightTreeExpansion.LOGGER.info("random tick: " + newBlock.getName());
+            }
         }
-
-    @Inject(method = "isRandomlyTicking", at = @At("RETURN"), cancellable = true)
-    protected void isRandomlyTicking(BlockState state, CallbackInfoReturnable<Boolean> cir) {
-        if(RottingLogUtils.ROTTED_LOG_MAP.containsKey(state.getBlock()))
-            cir.setReturnValue(true);
-    }
-
+        @Inject(method = "isRandomlyTicking", at = @At("RETURN"), cancellable = true)
+        protected void isRandomlyTicking(BlockState state, CallbackInfoReturnable<Boolean> cir)
+        {
+            //if (state.is(ModTags.Blocks.ROTTABLE_BLOCKS)) {
+                cir.setReturnValue(true);
+           // }
+        }
 }

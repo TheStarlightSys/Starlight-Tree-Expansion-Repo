@@ -1,6 +1,7 @@
 package com.starlight.starlighttreeexpansion.block;
 
 import com.starlight.starlighttreeexpansion.StarlightTreeExpansion;
+import com.starlight.starlighttreeexpansion.block.custom.RottingLogBlock;
 import com.starlight.starlighttreeexpansion.block.custom.SeedlingBlock;
 import com.starlight.starlighttreeexpansion.item.ModItems;
 import com.starlight.starlighttreeexpansion.worldgen.tree.ModTreeGrower;
@@ -107,22 +108,22 @@ public class ModBlocks {
                     .sound(SoundType.WOOD)), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 
 
-    public static final DeferredBlock<RotatedPillarBlock> ORANGE_LOG = registerFuelBlock("orange_log",
+    public static final DeferredBlock<Block> ORANGE_LOG = registerFuelBlock("orange_log",
             () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "orange_log")))
             ), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 
 
-    public static final DeferredBlock<RotatedPillarBlock> ORANGE_WOOD = registerFuelBlock("orange_wood",
+    public static final DeferredBlock<Block> ORANGE_WOOD = registerFuelBlock("orange_wood",
             () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "orange_wood")))
             ), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 
 
-    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_ORANGE_LOG = registerFuelBlock("stripped_orange_log",
+    public static final DeferredBlock<Block> STRIPPED_ORANGE_LOG = registerFuelBlock("stripped_orange_log",
             () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_orange_log")))
             ), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 
 
-    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_ORANGE_WOOD = registerFuelBlock("stripped_orange_wood",
+    public static final DeferredBlock<Block> STRIPPED_ORANGE_WOOD = registerFuelBlock("stripped_orange_wood",
             () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_orange_wood")))
             ), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 
@@ -151,22 +152,22 @@ public class ModBlocks {
 
 
 
-    public static final DeferredBlock<RotatedPillarBlock> APPLE_LOG = registerFuelBlock("apple_log",
+    public static final DeferredBlock<Block> APPLE_LOG = registerFuelBlock("apple_log",
             () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LOG).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "apple_log")))
             ), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 
 
-    public static final DeferredBlock<RotatedPillarBlock> APPLE_WOOD = registerFuelBlock("apple_wood",
+    public static final DeferredBlock<Block> APPLE_WOOD = registerFuelBlock("apple_wood",
             () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "apple_wood")))
             ), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 
 
-    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_APPLE_LOG = registerFuelBlock("stripped_apple_log",
+    public static final DeferredBlock<Block> STRIPPED_APPLE_LOG = registerFuelBlock("stripped_apple_log",
             () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_LOG).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_apple_log")))
             ), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 
 
-    public static final DeferredBlock<RotatedPillarBlock> STRIPPED_APPLE_WOOD = registerFuelBlock("stripped_apple_wood",
+    public static final DeferredBlock<Block> STRIPPED_APPLE_WOOD = registerFuelBlock("stripped_apple_wood",
             () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_OAK_WOOD).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_apple_wood")))
             ), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
 
@@ -425,71 +426,71 @@ public class ModBlocks {
 
     //rotting logs
     public static final DeferredBlock<Block> ROTTING_APPLE_LOG = registerBlock("rotting_apple_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_apple_log")))));
 
 
     public static final DeferredBlock<Block> ROTTING_ORANGE_LOG = registerBlock("rotting_orange_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_orange_log")))));
 
 
     public static final DeferredBlock<Block> ROTTING_OAK_LOG = registerBlock("rotting_oak_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_oak_log")))));
 
 
     public static final DeferredBlock<Block> ROTTING_SPRUCE_LOG = registerBlock("rotting_spruce_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_spruce_log")))));
 
 
     public static final DeferredBlock<Block> ROTTING_BIRCH_LOG = registerBlock("rotting_birch_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_birch_log")))));
 
 
     public static final DeferredBlock<Block> ROTTING_JUNGLE_LOG = registerBlock("rotting_jungle_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_jungle_log")))));
 
 
     public static final DeferredBlock<Block> ROTTING_ACACIA_LOG = registerBlock("rotting_acacia_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_acacia_log")))));
 
 
     public static final DeferredBlock<Block> ROTTING_CHERRY_LOG = registerBlock("rotting_cherry_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_cherry_log")))));
 
 
 
     public static final DeferredBlock<Block> ROTTING_DARK_OAK_LOG = registerBlock("rotting_dark_oak_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_dark_oak_log")))));
 
 
     public static final DeferredBlock<Block> ROTTING_PALE_OAK_LOG = registerBlock("rotting_pale_oak_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_pale_oak_log")))));
 
 
     public static final DeferredBlock<Block> ROTTING_MANGROVE_LOG = registerBlock("rotting_mangrove_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_mangrove_log")))));
 
 
 
     public static final DeferredBlock<Block> ROTTING_POPLAR_LOG = registerBlock("rotting_poplar_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rotting_poplar_log")))));
 
     /*
         //stripped logs, degrade much faster
         */
     public static final DeferredBlock<Block> STRIPPED_ROTTING_APPLE_LOG = registerBlock("stripped_rotting_apple_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_apple_log")
                             )
                     )
@@ -498,58 +499,58 @@ public class ModBlocks {
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_ORANGE_LOG = registerBlock("stripped_rotting_orange_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_orange_log")))));
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_OAK_LOG = registerBlock("stripped_rotting_oak_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_oak_log")))));
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_SPRUCE_LOG = registerBlock("stripped_rotting_spruce_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_spruce_log")))));
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_BIRCH_LOG = registerBlock("stripped_rotting_birch_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_birch_log")))));
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_JUNGLE_LOG = registerBlock("stripped_rotting_jungle_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_jungle_log")))));
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_ACACIA_LOG = registerBlock("stripped_rotting_acacia_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_acacia_log")))));
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_CHERRY_LOG = registerBlock("stripped_rotting_cherry_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_cherry_log")))));
 
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_DARK_OAK_LOG = registerBlock("stripped_rotting_dark_oak_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_dark_oak_log")))));
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_PALE_OAK_LOG = registerBlock("stripped_rotting_pale_oak_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_pale_oak_log")))));
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_MANGROVE_LOG = registerBlock("stripped_rotting_mangrove_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "rstripped_otting_mangrove_log")))));
 
 
     public static final DeferredBlock<Block> STRIPPED_ROTTING_POPLAR_LOG = registerBlock("stripped_rotting_poplar_log",
-            ()-> new RotatedPillarBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
+            ()-> new RottingLogBlock(BlockBehaviour.Properties.of().instabreak().pushReaction(PushReaction.POPPED).noOcclusion().ignitedByLava().sound(SoundType.MANGROVE_ROOTS)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "stripped_rotting_poplar_log")))));
 
     /*

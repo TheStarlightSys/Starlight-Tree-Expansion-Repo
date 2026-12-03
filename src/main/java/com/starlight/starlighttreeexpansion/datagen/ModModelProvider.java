@@ -2,24 +2,24 @@ package com.starlight.starlighttreeexpansion.datagen;
 
 import com.starlight.starlighttreeexpansion.StarlightTreeExpansion;
 import com.starlight.starlighttreeexpansion.block.ModBlocks;
+import com.starlight.starlighttreeexpansion.block.custom.RottingLogBlock;
 import com.starlight.starlighttreeexpansion.block.custom.SeedlingBlock;
 import com.starlight.starlighttreeexpansion.item.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
-import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TextureSlot;
-import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.Property;
+
+import java.util.Optional;
 
 import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
 
@@ -30,6 +30,32 @@ public class ModModelProvider extends ModelProvider {
 
     @Override
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
+
+
+        createrottingLogBlockWithItem(blockModels, ModBlocks.ROTTING_OAK_LOG.get(), "minecraft:block/oak_log", "minecraft:block/oak_log_top", "minecraft:block/stripped_oak_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_SPRUCE_LOG.get(), "minecraft:block/spruce_log", "minecraft:block/spruce_log_top", "minecraft:block/stripped_spruce_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_BIRCH_LOG.get(), "minecraft:block/birch_log", "minecraft:block/birch_log_top", "minecraft:block/stripped_birch_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_JUNGLE_LOG.get(), "minecraft:block/jungle_log", "minecraft:block/jungle_log_top", "minecraft:block/stripped_jungle_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_ACACIA_LOG.get(), "minecraft:block/acacia_log", "minecraft:block/acacia_log_top", "minecraft:block/stripped_acacia_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_CHERRY_LOG.get(), "minecraft:block/cherry_log", "minecraft:block/cherry_log_top", "minecraft:block/stripped_cherry_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_APPLE_LOG.get(), "starlighttreeexpansion:block/apple_log", "starlighttreeexpansion:block/apple_log_top", "starlighttreeexpansion:block/stripped_apple_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_ORANGE_LOG.get(), "starlighttreeexpansion:block/orange_log", "starlighttreeexpansion:block/orange_log_top", "starlighttreeexpansion:block/stripped_orange_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_DARK_OAK_LOG.get(), "minecraft:block/dark_oak_log", "minecraft:block/dark_oak_log_top", "minecraft:block/stripped_dark_oak_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_PALE_OAK_LOG.get(), "minecraft:block/pale_oak_log", "minecraft:block/pale_oak_log_top", "minecraft:block/stripped_pale_oak_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_MANGROVE_LOG.get(), "minecraft:block/mangrove_log", "minecraft:block/mangrove_log_top", "minecraft:block/stripped_mangrove_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_POPLAR_LOG.get(), "minecraft:block/poplar_log", "minecraft:block/poplar_log_top", "minecraft:block/stripped_poplar_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_APPLE_LOG.get(), "starlighttreeexpansion:block/stripped_apple_log", "starlighttreeexpansion:block/stripped_apple_log_top", "starlighttreeexpansion:block/stripped_apple_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_ORANGE_LOG.get(), "starlighttreeexpansion:block/stripped_orange_log", "starlighttreeexpansion:block/stripped_orange_log_top", "starlighttreeexpansion:block/stripped_orange_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_OAK_LOG.get(), "minecraft:block/stripped_oak_log", "minecraft:block/stripped_oak_log_top", "minecraft:block/stripped_oak_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_SPRUCE_LOG.get(), "minecraft:block/stripped_spruce_log", "minecraft:block/stripped_spruce_log_top", "minecraft:block/stripped_spruce_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_BIRCH_LOG.get(), "minecraft:block/stripped_birch_log", "minecraft:block/stripped_birch_log_top", "minecraft:block/stripped_birch_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_JUNGLE_LOG.get(), "minecraft:block/stripped_jungle_log", "minecraft:block/stripped_jungle_log_top", "minecraft:block/stripped_jungle_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_ACACIA_LOG.get(), "minecraft:block/stripped_acacia_log", "minecraft:block/stripped_acacia_log_top", "minecraft:block/stripped_acacia_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_CHERRY_LOG.get(), "minecraft:block/stripped_cherry_log", "minecraft:block/stripped_cherry_log_top", "minecraft:block/stripped_cherry_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_DARK_OAK_LOG.get(), "minecraft:block/stripped_dark_oak_log", "minecraft:block/stripped_dark_oak_log_top", "minecraft:block/stripped_dark_oak_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_PALE_OAK_LOG.get(), "minecraft:block/stripped_pale_oak_log", "minecraft:block/stripped_pale_oak_log_top", "minecraft:block/stripped_pale_oak_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_MANGROVE_LOG.get(), "minecraft:block/stripped_mangrove_log", "minecraft:block/stripped_mangrove_log_top", "minecraft:block/stripped_mangrove_log");
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_POPLAR_LOG.get(), "minecraft:block/stripped_poplar_log", "minecraft:block/stripped_poplar_log_top", "minecraft:block/stripped_poplar_log");
 
         //block models
         blockModels.createTrivialCube(ModBlocks.APPLE_COBBLED_BLOCK.get());
@@ -111,11 +137,6 @@ public class ModModelProvider extends ModelProvider {
 
         int[] stages = {0, 1, 2, 3, 4, 5, 6, 7};
 
-       if (ageProperty.getPossibleValues().size() != stages.length)
-        {
-            throw new IllegalArgumentException("missing values for property: " + String.valueOf(ageProperty));
-        } else
-        {
             blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
                     .with(PropertyDispatch.initial(ageProperty).generate((i) -> {
                         int var10000 = stages[i];
@@ -123,17 +144,35 @@ public class ModModelProvider extends ModelProvider {
                         TextureMapping texture = TextureMapping.cross(TextureMapping.getBlockTexture(block, suffix));
                         return plainVariant(plantType.getCross().createWithSuffix(block, suffix, texture, blockModels.modelOutput));
                     })));
-        }
     }
-    public void createNonSimpleBlock(BlockModelGenerators blockModels, Block block, String textureName) {
 
-        TexturedModel.Provider provider = new TexturedModel.Provider() {
-            @Override
-            public TexturedModel get(Block block) {
-                Material material = new Material(Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "block/" + textureName));
-                return TexturedModel.createAllSame(material);
-            }
-        };
-        blockModels.createTrivialBlock(block, provider);
+    public void createrottingLogBlockWithItem(BlockModelGenerators blockModels, Block block, String texSide, String texTop, String texInner) {
+
+        TextureSlot tex0 = TextureSlot.create("0", TextureSlot.LAYER0);
+        TextureSlot tex1 = TextureSlot.create("1", TextureSlot.LAYER1);
+        TextureSlot tex2 = TextureSlot.create("2", TextureSlot.LAYER2);
+        TextureSlot particle = TextureSlot.create("particle", TextureSlot.PARTICLE);
+
+        Property<Integer> rotProperty = RottingLogBlock.ROT_PROGRESS;
+
+        int[] stages = {0, 1, 2, 3, 4, 5, 6, 7};
+
+            blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+                    .with(PropertyDispatch.initial(rotProperty).generate((i) -> {
+                        int var10000 = stages[i];
+
+                        String suffix = "_stage_" + var10000;
+
+                        TextureMapping texture = new TextureMapping();
+
+                        texture.put(tex0, new Material(Identifier.parse(texSide)));
+                        texture.put(tex1, new Material(Identifier.parse(texTop)));
+                        texture.put(tex2, new Material(Identifier.parse(texInner)));
+                        texture.put(particle, new Material(Identifier.parse(texInner)));
+
+                        ModelTemplate texMod = new ModelTemplate(Optional.of(this.modLocation("block/rotting_log" + suffix)), Optional.empty(), tex0, tex1, tex2, particle);
+
+                        return plainVariant(texMod.createWithSuffix(block, suffix,  texture, blockModels.modelOutput));
+                    })));
     }
 }

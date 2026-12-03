@@ -17,6 +17,11 @@ public class ModDatagen {
         DataGenerator gen = pEvent.getGenerator();
         PackOutput packOut = gen.getPackOutput();
 
+        var provider = pEvent.getReloadableLookupProvider();
+
+        gen.addProvider(true, new ModBlockTagsProvider(packOut, provider));
+
         gen.addProvider(true, new ModModelProvider(packOut));
+
     }
 }
