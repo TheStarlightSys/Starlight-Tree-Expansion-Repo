@@ -1,0 +1,65 @@
+{
+	"format_version": "26.3",
+	"credit": "Made with Blockbench",
+	"parent": "minecraft:block/cube_column_horizontal",
+	"textures": {
+		"0": "block/log",
+		"1": "block/log_top",
+		"2": "block/log_inner",
+		"particle": "block/log"
+	},
+	"elements": [
+		{
+			"name": "outer",
+			"from": [1, 16, 0],
+			"to": [15, 32, 1],
+			"rotation": {"x": 90, "y": 0, "z": 0, "origin": [0, 16, 0]},
+			"faces": {
+				"north": {"uv": [1, 0, 15, 16], "texture": "#0"},
+				"south": {"uv": [1, 0, 15, 16], "texture": "#2"},
+				"up": {"uv": [1, 0, 15, 1], "texture": "#1"},
+				"down": {"uv": [1, 15, 15, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "outer",
+			"from": [0, 16, 0],
+			"to": [1, 32, 16],
+			"rotation": {"x": 90, "y": 0, "z": 0, "origin": [0, 16, 0]},
+			"faces": {
+				"north": {"uv": [15, 0, 16, 16], "texture": "#0"},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"south": {"uv": [0, 0, 1, 16], "texture": "#0"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"up": {"uv": [0, 0, 1, 16], "texture": "#1"},
+				"down": {"uv": [0, 0, 1, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "outer",
+			"from": [15, 16, 0],
+			"to": [16, 32, 16],
+			"rotation": {"x": 90, "y": 0, "z": 0, "origin": [0, 16, 0]},
+			"faces": {
+				"north": {"uv": [0, 0, 1, 16], "texture": "#0"},
+				"east": {"uv": [0, 0, 16, 16], "texture": "#0"},
+				"south": {"uv": [15, 0, 16, 16], "texture": "#0"},
+				"west": {"uv": [0, 0, 16, 16], "texture": "#2"},
+				"up": {"uv": [15, 0, 16, 16], "texture": "#1"},
+				"down": {"uv": [15, 0, 16, 16], "texture": "#1"}
+			}
+		},
+		{
+			"name": "outer",
+			"from": [1, 16, 15],
+			"to": [15, 32, 16],
+			"rotation": {"x": 90, "y": 0, "z": 0, "origin": [0, 16, 0]},
+			"faces": {
+				"north": {"uv": [1, 0, 15, 16], "texture": "#2"},
+				"south": {"uv": [1, 0, 15, 16], "texture": "#0"},
+				"up": {"uv": [1, 15, 15, 16], "texture": "#1"},
+				"down": {"uv": [1, 0, 15, 1], "texture": "#1"}
+			}
+		}
+	]
+}

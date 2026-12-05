@@ -1,5 +1,6 @@
 package com.starlight.starlighttreeexpansion.datagen;
 
+import com.mojang.math.Quadrant;
 import com.starlight.starlighttreeexpansion.StarlightTreeExpansion;
 import com.starlight.starlighttreeexpansion.block.ModBlocks;
 import com.starlight.starlighttreeexpansion.block.custom.RottingLogBlock;
@@ -8,20 +9,24 @@ import com.starlight.starlighttreeexpansion.item.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
+import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.block.dispatch.Variant;
+import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
 
 import java.util.Optional;
 
-import static net.minecraft.client.data.models.BlockModelGenerators.plainVariant;
+import static net.minecraft.client.data.models.BlockModelGenerators.*;
 
 public class ModModelProvider extends ModelProvider {
     public ModModelProvider(PackOutput output) {
@@ -29,10 +34,9 @@ public class ModModelProvider extends ModelProvider {
     }
 
     @Override
-    protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-
-
-        createrottingLogBlockWithItem(blockModels, ModBlocks.ROTTING_OAK_LOG.get(), "minecraft:block/oak_log", "minecraft:block/oak_log_top", "minecraft:block/stripped_oak_log");
+    protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels)
+    {
+        createrottingLogBlockWithTextureSet(blockModels, ModBlocks.ROTTING_OAK_LOG.get(), "rotting_oak_log", "rotting_oak_log_top", "rotting_oak_log_inner");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_SPRUCE_LOG.get(), "minecraft:block/spruce_log", "minecraft:block/spruce_log_top", "minecraft:block/stripped_spruce_log");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_BIRCH_LOG.get(), "minecraft:block/birch_log", "minecraft:block/birch_log_top", "minecraft:block/stripped_birch_log");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_JUNGLE_LOG.get(), "minecraft:block/jungle_log", "minecraft:block/jungle_log_top", "minecraft:block/stripped_jungle_log");
@@ -174,5 +178,55 @@ public class ModModelProvider extends ModelProvider {
 
                         return plainVariant(texMod.createWithSuffix(block, suffix,  texture, blockModels.modelOutput));
                     })));
+    }
+
+
+    public void createrottingLogBlockWithTextureSet(BlockModelGenerators blockModels, Block block, String texSide, String texTop, String texInner) {
+
+        TextureSlot tex0 = TextureSlot.create("0", TextureSlot.LAYER0);
+        TextureSlot tex1 = TextureSlot.create("1", TextureSlot.LAYER1);
+        TextureSlot tex2 = TextureSlot.create("2", TextureSlot.LAYER2);
+        TextureSlot particle = TextureSlot.create("particle", TextureSlot.PARTICLE);
+
+        Property<Integer> rotProperty = RottingLogBlock.ROT_PROGRESS;
+        Property<Direction.Axis> axisProperty = RottingLogBlock.AXIS;
+
+        int[] stages = {0, 1, 2, 3, 4, 5, 6, 7};
+
+        blockModels.blockStateOutput.accept(MultiVariantGenerator.dispatch(block)
+                .with(PropertyDispatch.initial(rotProperty, axisProperty).generate((i, axes) -> {
+                    int var10000 = stages[i];
+
+                    String suffix = "_stage_" + var10000;
+
+                    TextureMapping texture = new TextureMapping();
+
+                    texture.put(tex0, new Material(Identifier.fromNamespaceAndPath("starlighttreeexpansion","block/" + texSide + suffix)));
+                    texture.put(tex1, new Material(Identifier.fromNamespaceAndPath("starlighttreeexpansion","block/" + texTop + suffix)));
+                    texture.put(tex2, new Material(Identifier.fromNamespaceAndPath("starlighttreeexpansion","block/" + texInner + suffix)));
+                    texture.put(particle, new Material(Identifier.fromNamespaceAndPath("starlighttreeexpansion","block/" + texInner + suffix)));
+
+                    ModelTemplate logMod = new ModelTemplate(Optional.of(this.modLocation("block/rotting_log" + suffix)), Optional.empty(), tex0, tex1, tex2, particle);
+                    ModelTemplate horizontalMod = new ModelTemplate(Optional.of(this.modLocation("block/rotting_log_horizontal" + suffix)), Optional.empty(), tex0, tex1, tex2, particle);
+
+                    //Identifier model = ModelTemplates.CUBE_COLUMN.create(block, this.logMapping, BlockModelGenerators.this.modelOutput);
+
+                    switch(axes)
+                    {
+                        case X -> {
+                            return BlockModelGenerators.plainVariant(horizontalMod.createWithSuffix(block, suffix + "x",  texture, blockModels.modelOutput)).with(Y_ROT_90);
+                        }
+                        case Y -> {
+                            return BlockModelGenerators.plainVariant(logMod.createWithSuffix(block, suffix + "y",  texture, blockModels.modelOutput));
+
+                        }
+                        default -> {
+                            return BlockModelGenerators.plainVariant(horizontalMod.createWithSuffix(block, suffix + "z",  texture, blockModels.modelOutput));
+
+                        }
+                    }
+
+                    // return plainVariant(texMod.createWithSuffix(block, suffix,  texture, blockModels.modelOutput));
+                })));
     }
 }
