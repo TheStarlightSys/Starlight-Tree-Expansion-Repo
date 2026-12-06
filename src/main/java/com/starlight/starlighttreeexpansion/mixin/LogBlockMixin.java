@@ -1,7 +1,6 @@
 package com.starlight.starlighttreeexpansion.mixin;
 
 
-import com.starlight.starlighttreeexpansion.StarlightTreeExpansion;
 import com.starlight.starlighttreeexpansion.block.util.RottingLogUtils;
 import com.starlight.starlighttreeexpansion.tags.ModTags;
 import net.minecraft.core.BlockPos;
@@ -25,7 +24,7 @@ public class LogBlockMixin
         @Inject(method = "randomTick", at = @At("RETURN"))
         protected void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom, CallbackInfo callbackInfo) {
 
-            if (pState.is(ModTags.Blocks.ROTTABLE_BLOCKS)) {
+            if (pState.is(ModTags.Blocks.DEGRADABLE_BLOCKS)) {
 
                 Block newBlock = RottingLogUtils.GET_BLOCK_FROM_MAP(pState.getBlock());
 
@@ -40,7 +39,7 @@ public class LogBlockMixin
         @Inject(method = "isRandomlyTicking", at = @At("RETURN"), cancellable = true)
         protected void isRandomlyTicking(BlockState state, CallbackInfoReturnable<Boolean> cir)
         {
-            //if (state.is(ModTags.Blocks.ROTTABLE_BLOCKS)) {
+            //if (state.is(ModTags.Blocks.DEGRADABLE_BLOCKS)) {
                 cir.setReturnValue(true);
            // }
         }

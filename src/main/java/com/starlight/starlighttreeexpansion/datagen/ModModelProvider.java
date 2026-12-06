@@ -37,8 +37,9 @@ public class ModModelProvider extends ModelProvider {
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels)
     {
         createrottingLogBlockWithTextureSet(blockModels, ModBlocks.ROTTING_OAK_LOG.get(), "rotting_oak_log", "rotting_oak_log_top", "rotting_oak_log_inner");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_SPRUCE_LOG.get(), "minecraft:block/spruce_log", "minecraft:block/spruce_log_top", "minecraft:block/stripped_spruce_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_BIRCH_LOG.get(), "minecraft:block/birch_log", "minecraft:block/birch_log_top", "minecraft:block/stripped_birch_log");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_SPRUCE_LOG.get(), "rotting_spruce_log", "rotting_spruce_log_top", "rotting_spruce_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_BIRCH_LOG.get(), "rotting_birch_log", "rotting_birch_log_top", "rotting_birch_log_inner");
+
         createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_JUNGLE_LOG.get(), "minecraft:block/jungle_log", "minecraft:block/jungle_log_top", "minecraft:block/stripped_jungle_log");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_ACACIA_LOG.get(), "minecraft:block/acacia_log", "minecraft:block/acacia_log_top", "minecraft:block/stripped_acacia_log");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_CHERRY_LOG.get(), "minecraft:block/cherry_log", "minecraft:block/cherry_log_top", "minecraft:block/stripped_cherry_log");
@@ -50,9 +51,11 @@ public class ModModelProvider extends ModelProvider {
         createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_POPLAR_LOG.get(), "minecraft:block/poplar_log", "minecraft:block/poplar_log_top", "minecraft:block/stripped_poplar_log");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_APPLE_LOG.get(), "starlighttreeexpansion:block/stripped_apple_log", "starlighttreeexpansion:block/stripped_apple_log_top", "starlighttreeexpansion:block/stripped_apple_log");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_ORANGE_LOG.get(), "starlighttreeexpansion:block/stripped_orange_log", "starlighttreeexpansion:block/stripped_orange_log_top", "starlighttreeexpansion:block/stripped_orange_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_OAK_LOG.get(), "minecraft:block/stripped_oak_log", "minecraft:block/stripped_oak_log_top", "minecraft:block/stripped_oak_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_SPRUCE_LOG.get(), "minecraft:block/stripped_spruce_log", "minecraft:block/stripped_spruce_log_top", "minecraft:block/stripped_spruce_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_BIRCH_LOG.get(), "minecraft:block/stripped_birch_log", "minecraft:block/stripped_birch_log_top", "minecraft:block/stripped_birch_log");
+
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_OAK_LOG.get(), "rotting_oak_log_inner", "stripped_rotting_oak_log_top", "rotting_oak_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_SPRUCE_LOG.get(), "rotting_spruce_log_inner", "stripped_rotting_spruce_log_top", "rotting_spruce_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_BIRCH_LOG.get(), "rotting_birch_log_inner", "stripped_rotting_birch_log_top", "rotting_birch_log_inner");
+
         createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_JUNGLE_LOG.get(), "minecraft:block/stripped_jungle_log", "minecraft:block/stripped_jungle_log_top", "minecraft:block/stripped_jungle_log");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_ACACIA_LOG.get(), "minecraft:block/stripped_acacia_log", "minecraft:block/stripped_acacia_log_top", "minecraft:block/stripped_acacia_log");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_CHERRY_LOG.get(), "minecraft:block/stripped_cherry_log", "minecraft:block/stripped_cherry_log_top", "minecraft:block/stripped_cherry_log");

@@ -14,7 +14,7 @@ public class ModTags {
     public static class Blocks{
 
 
-        public static final TagKey<Block> ROTTABLE_BLOCKS = createTag("rottable_blocks");
+        public static final TagKey<Block> DEGRADABLE_BLOCKS = createTag("degradable_blocks");
 
         private static TagKey<Block> createTag(String name)
         {
