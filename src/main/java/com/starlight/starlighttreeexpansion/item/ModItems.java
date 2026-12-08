@@ -6,6 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.bus.api.IEventBus;
@@ -21,11 +22,23 @@ public class ModItems {
     public static final DeferredItem<Item>CHERRY_SEED = ITEMS.register("cherry_seed",
             () -> new SeedItem(new Item.Properties().food(ModFoodProperties.GENERIC_SEED).useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "cherry_seed")))));
 
+    public static final DeferredItem<Item>MANGROVE_SEED = ITEMS.register("mangrove_seed",
+            () -> new SeedItem(new Item.Properties().food(ModFoodProperties.GENERIC_SEED).useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "mangrove_seed")))));
+
+    public static final DeferredItem<Item>POPLAR_SEED = ITEMS.register("poplar_seed",
+            () -> new Item(new Item.Properties().useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "poplar_seed")))));
+
+    public static final DeferredItem<Item>POPLAR_COTTON = ITEMS.register("poplar_cotton",
+            () -> new Item(new Item.Properties().useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "poplar_cotton")))));
+
     public static final DeferredItem<Item> ACORN = ITEMS.register("acorn",
             () -> new SeedItem(new Item.Properties().food(ModFoodProperties.GENERIC_NUT).useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "acorn")))));
 
     public static final DeferredItem<Item> DARK_ACORN = ITEMS.register("dark_acorn",
             () -> new SeedItem(new Item.Properties().food(ModFoodProperties.GENERIC_NUT).useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "dark_acorn")))));
+
+    public static final DeferredItem<Item> PALE_ACORN = ITEMS.register("pale_acorn",
+            () -> new SeedItem(new Item.Properties().food(ModFoodProperties.GENERIC_NUT).useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "pale_acorn")))));
 
     public static final DeferredItem<Item> BIRCH_SEED = ITEMS.register("birch_seed",
             () -> new SeedItem(new Item.Properties().food(ModFoodProperties.GENERIC_NUT).useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "birch_seed")))));

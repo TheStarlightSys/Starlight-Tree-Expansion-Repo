@@ -1,6 +1,5 @@
 package com.starlight.starlighttreeexpansion.datagen;
 
-import com.mojang.math.Quadrant;
 import com.starlight.starlighttreeexpansion.StarlightTreeExpansion;
 import com.starlight.starlighttreeexpansion.block.ModBlocks;
 import com.starlight.starlighttreeexpansion.block.custom.RottingLogBlock;
@@ -9,19 +8,14 @@ import com.starlight.starlighttreeexpansion.item.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
-import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
-import net.minecraft.client.renderer.block.dispatch.Variant;
-import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.Direction;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.Property;
 
 import java.util.Optional;
@@ -37,31 +31,39 @@ public class ModModelProvider extends ModelProvider {
     protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels)
     {
         createrottingLogBlockWithTextureSet(blockModels, ModBlocks.ROTTING_OAK_LOG.get(), "rotting_oak_log", "rotting_oak_log_top", "rotting_oak_log_inner");
-        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_SPRUCE_LOG.get(), "rotting_spruce_log", "rotting_spruce_log_top", "rotting_spruce_log_inner");
-        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_BIRCH_LOG.get(), "rotting_birch_log", "rotting_birch_log_top", "rotting_birch_log_inner");
-
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_JUNGLE_LOG.get(), "minecraft:block/jungle_log", "minecraft:block/jungle_log_top", "minecraft:block/stripped_jungle_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_ACACIA_LOG.get(), "minecraft:block/acacia_log", "minecraft:block/acacia_log_top", "minecraft:block/stripped_acacia_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_CHERRY_LOG.get(), "minecraft:block/cherry_log", "minecraft:block/cherry_log_top", "minecraft:block/stripped_cherry_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_APPLE_LOG.get(), "starlighttreeexpansion:block/apple_log", "starlighttreeexpansion:block/apple_log_top", "starlighttreeexpansion:block/stripped_apple_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_ORANGE_LOG.get(), "starlighttreeexpansion:block/orange_log", "starlighttreeexpansion:block/orange_log_top", "starlighttreeexpansion:block/stripped_orange_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_DARK_OAK_LOG.get(), "minecraft:block/dark_oak_log", "minecraft:block/dark_oak_log_top", "minecraft:block/stripped_dark_oak_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_PALE_OAK_LOG.get(), "minecraft:block/pale_oak_log", "minecraft:block/pale_oak_log_top", "minecraft:block/stripped_pale_oak_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_MANGROVE_LOG.get(), "minecraft:block/mangrove_log", "minecraft:block/mangrove_log_top", "minecraft:block/stripped_mangrove_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_POPLAR_LOG.get(), "minecraft:block/poplar_log", "minecraft:block/poplar_log_top", "minecraft:block/stripped_poplar_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_APPLE_LOG.get(), "starlighttreeexpansion:block/stripped_apple_log", "starlighttreeexpansion:block/stripped_apple_log_top", "starlighttreeexpansion:block/stripped_apple_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_ORANGE_LOG.get(), "starlighttreeexpansion:block/stripped_orange_log", "starlighttreeexpansion:block/stripped_orange_log_top", "starlighttreeexpansion:block/stripped_orange_log");
-
         createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_OAK_LOG.get(), "rotting_oak_log_inner", "stripped_rotting_oak_log_top", "rotting_oak_log_inner");
+
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_DARK_OAK_LOG.get(), "rotting_dark_oak_log", "rotting_dark_oak_log_top", "rotting_dark_oak_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_DARK_OAK_LOG.get(), "rotting_dark_oak_log_inner", "stripped_rotting_dark_oak_log_top", "rotting_dark_oak_log_inner");
+
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_SPRUCE_LOG.get(), "rotting_spruce_log", "rotting_spruce_log_top", "rotting_spruce_log_inner");
         createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_SPRUCE_LOG.get(), "rotting_spruce_log_inner", "stripped_rotting_spruce_log_top", "rotting_spruce_log_inner");
+
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_BIRCH_LOG.get(), "rotting_birch_log", "rotting_birch_log_top", "rotting_birch_log_inner");
         createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_BIRCH_LOG.get(), "rotting_birch_log_inner", "stripped_rotting_birch_log_top", "rotting_birch_log_inner");
 
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_JUNGLE_LOG.get(), "minecraft:block/stripped_jungle_log", "minecraft:block/stripped_jungle_log_top", "minecraft:block/stripped_jungle_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_ACACIA_LOG.get(), "minecraft:block/stripped_acacia_log", "minecraft:block/stripped_acacia_log_top", "minecraft:block/stripped_acacia_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_CHERRY_LOG.get(), "minecraft:block/stripped_cherry_log", "minecraft:block/stripped_cherry_log_top", "minecraft:block/stripped_cherry_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_DARK_OAK_LOG.get(), "minecraft:block/stripped_dark_oak_log", "minecraft:block/stripped_dark_oak_log_top", "minecraft:block/stripped_dark_oak_log");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_APPLE_LOG.get(), "rotting_apple_log", "rotting_apple_log_top", "rotting_apple_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_APPLE_LOG.get(), "rotting_apple_log_inner", "rotting_apple_log_top", "rotting_apple_log_inner");
+
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_ORANGE_LOG.get(), "rotting_orange_log", "rotting_orange_log_top", "rotting_orange_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_ORANGE_LOG.get(), "rotting_orange_inner", "rotting_orange_log_top", "rotting_orange_log_inner");
+
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_JUNGLE_LOG.get(), "rotting_jungle_log", "rotting_jungle_log_top", "rotting_jungle_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_JUNGLE_LOG.get(), "rotting_jungle_log_inner", "rotting_jungle_log_top", "rotting_jungle_log_inner");
+
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_ACACIA_LOG.get(), "rotting_acacia_log", "rotting_acacia_log_top", "rotting_acacia_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_ACACIA_LOG.get(), "rotting_acacia_log_inner", "rotting_acacia_log_top", "rotting_acacia_log_inner");
+
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_CHERRY_LOG.get(), "rotting_cherry_log", "rotting_cherry_log_top", "rotting_cherry_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_CHERRY_LOG.get(), "rotting_cherry_log_inner", "stripped_rotting_cherry_log_top", "rotting_cherry_log_inner");
+
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_MANGROVE_LOG.get(), "rotting_mangrove_log", "rotting_mangrove_log_top", "rotting_mangrove_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_MANGROVE_LOG.get(), "rotting_mangrove_log_inner", "rotting_mangrove_log_top", "rotting_mangrove_log_inner");
+
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_PALE_OAK_LOG.get(), "minecraft:block/pale_oak_log", "minecraft:block/pale_oak_log_top", "minecraft:block/stripped_pale_oak_log");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_PALE_OAK_LOG.get(), "minecraft:block/stripped_pale_oak_log", "minecraft:block/stripped_pale_oak_log_top", "minecraft:block/stripped_pale_oak_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_MANGROVE_LOG.get(), "minecraft:block/stripped_mangrove_log", "minecraft:block/stripped_mangrove_log_top", "minecraft:block/stripped_mangrove_log");
+
+        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_POPLAR_LOG.get(), "minecraft:block/poplar_log", "minecraft:block/poplar_log_top", "minecraft:block/stripped_poplar_log");
         createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_POPLAR_LOG.get(), "minecraft:block/stripped_poplar_log", "minecraft:block/stripped_poplar_log_top", "minecraft:block/stripped_poplar_log");
 
         //block models
@@ -92,6 +94,7 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTintedLeaves(ModBlocks.APPLE_LEAVES.get(), TexturedModel.LEAVES, -12012264);
 
         blockModels.createCrossBlockWithDefaultItem(ModBlocks.ORANGE_SAPLING.get(), BlockModelGenerators.PlantType.TINTED);
+        blockModels.createCrossBlockWithDefaultItem(ModBlocks.PALE_OAK_SEEDLING.get(), BlockModelGenerators.PlantType.TINTED);
         blockModels.createCrossBlockWithDefaultItem(ModBlocks.APPLE_SAPLING.get(), BlockModelGenerators.PlantType.TINTED);
 
         this.createSeedlingBlockBlockNoItem(blockModels, ModBlocks.CHERRY_SEEDLING.get());
@@ -102,12 +105,17 @@ public class ModModelProvider extends ModelProvider {
         this.createSeedlingBlockBlockNoItem(blockModels, ModBlocks.BIRCH_SEEDLING.get());
         this.createSeedlingBlockBlockNoItem(blockModels, ModBlocks.OAK_SEEDLING.get());
         this.createSeedlingBlockBlockNoItem(blockModels, ModBlocks.DARK_OAK_SEEDLING.get());
+        this.createSeedlingBlockBlockNoItem(blockModels, ModBlocks.POPLAR_SEEDLING.get());
 
         //item models
         itemModels.generateFlatItem(ModItems.CHERRY_SEED.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.CHERRY_FRUIT.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.MANGROVE_SEED.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.POPLAR_COTTON.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.POPLAR_SEED.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.ACORN.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.DARK_ACORN.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.PALE_ACORN.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.BIRCH_SEED.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.BIRCH_CATKIN.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.APPLE_SEED.get(), ModelTemplates.FLAT_ITEM);

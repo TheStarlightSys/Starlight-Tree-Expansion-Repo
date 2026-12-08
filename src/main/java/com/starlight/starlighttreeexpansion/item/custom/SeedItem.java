@@ -1,9 +1,8 @@
 package com.starlight.starlighttreeexpansion.item.custom;
 
-import com.starlight.starlighttreeexpansion.StarlightTreeExpansion;
+import com.starlight.starlighttreeexpansion.block.util.LeafBlockSeedData;
 import com.starlight.starlighttreeexpansion.entity.custom.SeedItemEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.Nullable;
 
-import static com.starlight.starlighttreeexpansion.entity.custom.SeedItemEntity.SEED_SAPLING_MAP;
 
 public class SeedItem extends Item {
 
@@ -65,7 +63,7 @@ public class SeedItem extends Item {
         )
                 && pLevel.getBlockState(pPos.above()).is(Blocks.AIR))
         {
-            Block b = SEED_SAPLING_MAP.get(this);
+            Block b = LeafBlockSeedData.SEED_SAPLING_MAP.get(this);
 
             if(b != null)
             {

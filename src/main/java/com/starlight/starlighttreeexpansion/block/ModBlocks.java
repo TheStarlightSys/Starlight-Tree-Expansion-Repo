@@ -264,6 +264,51 @@ public class ModBlocks {
             });
 
 
+    public static final DeferredBlock<Block> POPLAR_SEEDLING = BLOCKS.register("poplar_seedling",
+            () -> new SeedlingBlock(BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noCollision().noLootTable()
+                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "poplar_seedling"))))
+            {
+                @Override
+                public int getMinLightLevel()
+                {
+                    return 8;
+                }
+                @Override
+                public float getMinTemperature()
+                {
+                    return 0.333f;
+                }
+                @Override
+                public Block getSapling()
+                {
+                    return Blocks.JUNGLE_SAPLING;
+                }
+            });
+
+
+
+    public static final DeferredBlock<Block> PALE_OAK_SEEDLING = BLOCKS.register("pale_oak_seedling",
+            () -> new SeedlingBlock(BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noCollision().noLootTable()
+                    .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "pale_oak_seedling"))))
+            {
+                @Override
+                public int getMinLightLevel()
+                {
+                    return 10;
+                }
+                @Override
+                public float getMinTemperature()
+                {
+                    return 0.5f;
+                }
+                @Override
+                public Block getSapling()
+                {
+                    return Blocks.PALE_OAK_SAPLING;
+                }
+            });
+
+
 
     public static final DeferredBlock<Block> ACACIA_SEEDLING = BLOCKS.register("acacia_seedling",
             () -> new SeedlingBlock(BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noCollision().noLootTable()

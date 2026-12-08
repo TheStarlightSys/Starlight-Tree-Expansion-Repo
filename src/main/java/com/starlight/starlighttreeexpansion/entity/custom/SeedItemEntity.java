@@ -24,18 +24,6 @@ import java.util.Map;
 
 public class SeedItemEntity extends ItemEntity
 {
-    public static final Map<Item, Block> SEED_SAPLING_MAP =
-            Map.of(
-                    ModItems.ACORN.get(), ModBlocks.OAK_SEEDLING.get(),
-                    ModItems.DARK_ACORN.get(), ModBlocks.DARK_OAK_SEEDLING.get(),
-                    ModItems.BIRCH_SEED.get(), ModBlocks.BIRCH_SEEDLING.get(),
-                    ModItems.ACACIA_SEED.get(), ModBlocks.ACACIA_SEEDLING.get(),
-                    ModItems.CHERRY_SEED.get(), ModBlocks.CHERRY_SEEDLING.get(),
-                    ModItems.JUNGLE_SEED.get(), ModBlocks.JUNGLE_SEEDLING.get(),
-                    ModItems.SPRUCE_SEED.get(), ModBlocks.SPRUCE_SEEDLING.get(),
-                    ModItems.ORANGE_SEED.get(), ModBlocks.ORANGE_SEEDLING.get(),
-                    ModItems.APPLE_SEED.get(), ModBlocks.APPLE_SAPLING.get()
-            );
 
     public SeedItemEntity(EntityType<? extends ItemEntity> pEntityType, Level pLevel)
     {

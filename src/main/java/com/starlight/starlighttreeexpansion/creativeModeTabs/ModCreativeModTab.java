@@ -31,6 +31,11 @@ public class ModCreativeModTab {
                         output.accept(ModItems.BIRCH_SEED.get());
                         output.accept(ModItems.BIRCH_CATKIN.get());
 
+                        output.accept(ModItems.MANGROVE_SEED.get());
+
+                        output.accept(ModItems.POPLAR_SEED.get());
+                        output.accept(ModItems.POPLAR_COTTON.get());
+
                         output.accept(ModItems.APPLE_SEED.get());
 
                         output.accept(ModItems.ACACIA_SEED.get());
