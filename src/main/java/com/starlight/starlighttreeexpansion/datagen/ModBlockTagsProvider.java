@@ -6,6 +6,7 @@ import com.starlight.starlighttreeexpansion.tags.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 
@@ -20,6 +21,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+
+        tag(BlockTags.SAPLINGS)
+                .add(ModBlocks.APPLE_SAPLING.key())
+                .add(ModBlocks.ORANGE_SAPLING.key());
 
         tag(ModTags.Blocks.DEGRADABLE_BLOCKS)
         .add(
