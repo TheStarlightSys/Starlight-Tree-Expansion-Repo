@@ -60,11 +60,11 @@ public class ModModelProvider extends ModelProvider {
         createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_MANGROVE_LOG.get(), "rotting_mangrove_log", "rotting_mangrove_log_top", "rotting_mangrove_log_inner");
         createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_MANGROVE_LOG.get(), "rotting_mangrove_log_inner", "rotting_mangrove_log_top", "rotting_mangrove_log_inner");
 
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_PALE_OAK_LOG.get(), "minecraft:block/pale_oak_log", "minecraft:block/pale_oak_log_top", "minecraft:block/stripped_pale_oak_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_PALE_OAK_LOG.get(), "minecraft:block/stripped_pale_oak_log", "minecraft:block/stripped_pale_oak_log_top", "minecraft:block/stripped_pale_oak_log");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_PALE_OAK_LOG.get(), "rotting_pale_oak_log", "rotting_pale_oak_log_top", "rotting_pale_oak_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_PALE_OAK_LOG.get(), "rotting_pale_oak_log_inner", "stripped_rotting_pale_oak_log_top", "rotting_pale_oak_log_inner");
 
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.ROTTING_POPLAR_LOG.get(), "minecraft:block/poplar_log", "minecraft:block/poplar_log_top", "minecraft:block/stripped_poplar_log");
-        createrottingLogBlockWithItem(blockModels,  ModBlocks.STRIPPED_ROTTING_POPLAR_LOG.get(), "minecraft:block/stripped_poplar_log", "minecraft:block/stripped_poplar_log_top", "minecraft:block/stripped_poplar_log");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.ROTTING_POPLAR_LOG.get(), "rotting_poplar_log", "rotting_poplar_log_top", "rotting_poplar_log_inner");
+        createrottingLogBlockWithTextureSet(blockModels,  ModBlocks.STRIPPED_ROTTING_POPLAR_LOG.get(), "rotting_poplar_log_inner", "rotting_poplar_log_top", "rotting_poplar_log_inner");
 
         //block models
         blockModels.createTrivialCube(ModBlocks.APPLE_COBBLED_BLOCK.get());
