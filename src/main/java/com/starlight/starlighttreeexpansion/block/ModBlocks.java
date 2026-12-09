@@ -195,7 +195,7 @@ public class ModBlocks {
 
 
     public static final DeferredBlock<Block> ORANGE_LEAVES = registerFuelBlock("orange_leaves",
-            () -> new TintedParticleLeavesBlock(0.01f, BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noLootTable()
+            () -> new TintedParticleLeavesBlock(0.01f, BlockBehaviour.Properties.of().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noLootTable()
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "orange_leaves")))
             )
             {
@@ -217,7 +217,7 @@ public class ModBlocks {
             }, ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL);
 
     public static final DeferredBlock<Block> APPLE_LEAVES = registerFuelBlock("apple_leaves",
-            () -> new TintedParticleLeavesBlock(0.01f, BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noLootTable()
+            () -> new TintedParticleLeavesBlock(0.01f, BlockBehaviour.Properties.of().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noLootTable()
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "apple_leaves"))))
             {
                 @Override
