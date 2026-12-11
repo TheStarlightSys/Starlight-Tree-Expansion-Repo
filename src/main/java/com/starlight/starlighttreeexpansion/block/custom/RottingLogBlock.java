@@ -8,12 +8,15 @@ import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.item.FallingBlockEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -26,6 +29,8 @@ public class RottingLogBlock extends RotatedPillarBlock
     public static final IntegerProperty ROT_PROGRESS = IntegerProperty.create("rot_progress", 0, 7);
     public static final int MAX_ROT_PROGRESS = 7;
     public static final BooleanProperty STRIPPED_LOG = BooleanProperty.create("stripped");
+
+
     public RottingLogBlock(Properties properties) {
         super(properties);
         this.registerDefaultState(
@@ -122,9 +127,11 @@ public class RottingLogBlock extends RotatedPillarBlock
     }
 
     @Override
-    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston)
-    {
-        super.onPlace(state, level, pos, oldState, movedByPiston);
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        if (!level.isClientSide()) {
+            level.scheduleTick(pos, this, 1);
+        }
+
     }
     private VoxelShape getRotatedShape(BlockState state)
     {
@@ -145,6 +152,20 @@ public class RottingLogBlock extends RotatedPillarBlock
             }
         }
         return baseShape;
+    }
+
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+
+        if (!(
+                level.getBlockState(pos.below()).is(BlockTags.LOGS)
+                || level.getBlockState(pos.below()).is(BlockTags.DIRT)
+                || level.getBlockState(pos.below()).is(BlockTags.GRASS_BLOCKS)
+                || level.getBlockState(pos.below()).is(BlockTags.LEAVES)
+            ))
+        {
+                level.destroyBlock(pos, true);
+        }
+
     }
 
 }
