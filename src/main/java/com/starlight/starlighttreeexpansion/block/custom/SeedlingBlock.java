@@ -7,23 +7,37 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BonemealableBlock;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class SeedlingBlock extends BushBlock implements BonemealableBlock {
 
     public static final IntegerProperty AGE = BlockStateProperties.AGE_7;
     public static final BooleanProperty IS_ALIVE = BooleanProperty.create("is_alive");
     public static final int MAX_AGE = 7;
+
+    private static final VoxelShape[] SHAPES = {
+
+            Block.box(7,0,7,9,4,9),
+            Block.box(7,0,7,9,6,9),
+            Block.box(7,0,7,9,8,9),
+            Block.box(6,0,6,10,10,10),
+            Block.box(5,0,5,11,12,11),
+            Block.box(4,0,4,12,12,12),
+            Block.box(3,0,3,13,12,13),
+            Block.box(2,0,2,14,12,14)
+    };
 
     public SeedlingBlock(Properties pProperties)
     {
@@ -39,6 +53,18 @@ public class SeedlingBlock extends BushBlock implements BonemealableBlock {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder) {
         pBuilder.add(AGE, IS_ALIVE);
     }
+
+
+    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
+
+        return SHAPES[state.getValue(AGE)];
+    }
+
+    protected VoxelShape getInteractionShape(BlockState state, BlockGetter level, BlockPos pos) {
+
+        return SHAPES[state.getValue(AGE)];
+    }
+
 
     @Override
     protected void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom)
@@ -156,5 +182,22 @@ public class SeedlingBlock extends BushBlock implements BonemealableBlock {
     public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction direction) {
         return 60;
 
+    }
+
+    @Override
+    public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state, BonemealSource source) {
+        return true;
+    }
+
+    @Override
+    public boolean isBonemealSuccess(Level level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+        return true;
+    }
+
+    @Override
+    public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state, BonemealSource source) {
+
+        if(random.nextInt(16) == 0)
+            attemptGrow(level, random, pos, state);
     }
 }

@@ -262,7 +262,6 @@ public class ModBlocks {
                 }
             });
 
-
     public static final DeferredBlock<Block> POPLAR_SEEDLING = BLOCKS.register("poplar_seedling",
             () -> new SeedlingBlock(BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noCollision().noLootTable()
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "poplar_seedling"))))
