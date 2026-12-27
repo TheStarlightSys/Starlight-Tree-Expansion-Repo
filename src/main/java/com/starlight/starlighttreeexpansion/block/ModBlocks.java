@@ -11,12 +11,14 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
@@ -194,7 +196,7 @@ public class ModBlocks {
 
 
     public static final DeferredBlock<Block> ORANGE_LEAVES = registerFuelBlock("orange_leaves",
-            () -> new TintedParticleLeavesBlock(0.01f, BlockBehaviour.Properties.of().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noLootTable()
+            () -> new TintedParticleLeavesBlock(0.005f, BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.GRASS).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(ModBlocks::never).ignitedByLava().pushReaction(PushReaction.POPPED).isRedstoneConductor(ModBlocks::never).noLootTable()
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "orange_leaves")))
             )
             {
@@ -216,7 +218,7 @@ public class ModBlocks {
             }, ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL);
 
     public static final DeferredBlock<Block> APPLE_LEAVES = registerFuelBlock("apple_leaves",
-            () -> new TintedParticleLeavesBlock(0.01f, BlockBehaviour.Properties.of().noOcclusion().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noLootTable()
+            () -> new TintedParticleLeavesBlock(0.005f, BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.GRASS).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(ModBlocks::never).ignitedByLava().pushReaction(PushReaction.POPPED).isRedstoneConductor(ModBlocks::never).noLootTable()
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "apple_leaves"))))
             {
                 @Override
@@ -622,4 +624,14 @@ public class ModBlocks {
 
         ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().useBlockDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, name))).cookingFuel(burnTime)));
     }
+
+
+    public static Boolean never(BlockState state, BlockGetter blockGetter, BlockPos blockPos) {
+        return false;
+    }
+
+    public static Boolean always(BlockState state, BlockGetter blockGetter, BlockPos blockPos) {
+        return true;
+    }
+
 }
