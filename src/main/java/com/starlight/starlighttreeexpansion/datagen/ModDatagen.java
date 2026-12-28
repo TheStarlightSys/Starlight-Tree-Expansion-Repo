@@ -1,6 +1,10 @@
 package com.starlight.starlighttreeexpansion.datagen;
 
 import com.starlight.starlighttreeexpansion.StarlightTreeExpansion;
+import com.starlight.starlighttreeexpansion.worldgen.ModBiomeModifiers;
+import com.starlight.starlighttreeexpansion.worldgen.ModFeatures;
+import com.starlight.starlighttreeexpansion.worldgen.ModPlacedFeatures;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
@@ -9,6 +13,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.Collections;
 import java.util.List;
@@ -31,12 +36,18 @@ public class ModDatagen {
 
         gen.addProvider(true, new ModModelProvider(packOut));
 
+
+
     }
     @SubscribeEvent
     public static void gatherDataRegistryEntries(GatherDataRegistryEntriesEvent pEvent)
     {
         pEvent.gatherFor(StarlightTreeExpansion.MOD_ID)
                 .lootTable(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK));
+
+        pEvent.add(Registries.FEATURE, ModFeatures::bootstrap);
+        pEvent.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
+        pEvent.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap);
 
     }
 }
