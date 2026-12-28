@@ -196,7 +196,7 @@ public class ModBlocks {
 
 
     public static final DeferredBlock<Block> ORANGE_LEAVES = registerFuelBlock("orange_leaves",
-            () -> new TintedParticleLeavesBlock(0.005f, BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.GRASS).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(ModBlocks::never).ignitedByLava().pushReaction(PushReaction.POPPED).isRedstoneConductor(ModBlocks::never).noLootTable()
+            () -> new TintedParticleLeavesBlock(0.005f, BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.GRASS).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(ModBlocks::never).ignitedByLava().pushReaction(PushReaction.POPPED).isRedstoneConductor(ModBlocks::never)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "orange_leaves")))
             )
             {
@@ -218,7 +218,7 @@ public class ModBlocks {
             }, ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL);
 
     public static final DeferredBlock<Block> APPLE_LEAVES = registerFuelBlock("apple_leaves",
-            () -> new TintedParticleLeavesBlock(0.005f, BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.GRASS).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(ModBlocks::never).ignitedByLava().pushReaction(PushReaction.POPPED).isRedstoneConductor(ModBlocks::never).noLootTable()
+            () -> new TintedParticleLeavesBlock(0.005f, BlockBehaviour.Properties.of().noOcclusion().mapColor(MapColor.GRASS).strength(0.2F).randomTicks().sound(SoundType.GRASS).noOcclusion().isValidSpawn(Blocks::ocelotOrParrot).isSuffocating(ModBlocks::never).ignitedByLava().pushReaction(PushReaction.POPPED).isRedstoneConductor(ModBlocks::never)
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "apple_leaves"))))
             {
                 @Override
@@ -239,7 +239,7 @@ public class ModBlocks {
 
 
     public static final DeferredBlock<Block> ORANGE_SAPLING = registerBlock("orange_sapling",
-            () -> new SaplingBlock(ModTreeGrower.ORANGE, BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noCollision().noLootTable()
+            () -> new SaplingBlock(ModTreeGrower.ORANGE, BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noCollision()
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "orange_sapling")))));
 
 
@@ -465,7 +465,7 @@ public class ModBlocks {
 
 
     public static final DeferredBlock<Block> APPLE_SAPLING = registerFuelBlock("apple_sapling",
-            () -> new SaplingBlock(ModTreeGrower.APPLE, BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noCollision().noLootTable()
+            () -> new SaplingBlock(ModTreeGrower.APPLE, BlockBehaviour.Properties.of().randomTicks().pushReaction(PushReaction.POPPED).instabreak().noCollision()
                     .setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "apple_sapling")))), ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL);
 
 

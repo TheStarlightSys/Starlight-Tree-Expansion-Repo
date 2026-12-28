@@ -26,6 +26,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.APPLE_SAPLING.key())
                 .add(ModBlocks.ORANGE_SAPLING.key());
 
+        tag(BlockTags.LOGS)
+                .add(ModBlocks.APPLE_LOG.key())
+                .add(ModBlocks.ORANGE_LOG.key());
+
+        tag(BlockTags.LEAVES)
+                .add(ModBlocks.APPLE_LEAVES.key())
+                .add(ModBlocks.ORANGE_LEAVES.key());
+
         tag(ModTags.Blocks.DEGRADABLE_BLOCKS)
         .add(
                 ModBlocks.APPLE_LOG.key(),

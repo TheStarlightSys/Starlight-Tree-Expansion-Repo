@@ -3,9 +3,16 @@ package com.starlight.starlighttreeexpansion.datagen;
 import com.starlight.starlighttreeexpansion.StarlightTreeExpansion;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
+import net.minecraft.data.loot.LootTableProvider;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
+
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
 
 @EventBusSubscriber(modid = StarlightTreeExpansion.MOD_ID)
 public class ModDatagen {
@@ -22,6 +29,13 @@ public class ModDatagen {
         gen.addProvider(true, new ModBlockTagsProvider(packOut, provider));
 
         gen.addProvider(true, new ModModelProvider(packOut));
+
+    }
+    @SubscribeEvent
+    public static void gatherDataRegistryEntries(GatherDataRegistryEntriesEvent pEvent)
+    {
+        pEvent.gatherFor(StarlightTreeExpansion.MOD_ID)
+                .lootTable(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK));
 
     }
 }
