@@ -1,6 +1,7 @@
 package com.starlight.starlighttreeexpansion.mixin;
 
 
+import com.starlight.starlighttreeexpansion.block.custom.RottingLogBlock;
 import com.starlight.starlighttreeexpansion.block.util.RottingLogUtils;
 import com.starlight.starlighttreeexpansion.tags.ModTags;
 import net.minecraft.core.BlockPos;
@@ -29,7 +30,7 @@ public class LogBlockMixin
                 Block newBlock = RottingLogUtils.GET_BLOCK_FROM_MAP(pState.getBlock());
 
                 if (RottingLogUtils.shouldRotProgress(pLevel, pPos, pRandom, true, pState.getValue(RotatedPillarBlock.AXIS))) {
-                    pLevel.setBlockAndUpdate(pPos, newBlock.defaultBlockState());
+                    pLevel.setBlockAndUpdate(pPos, newBlock.defaultBlockState().setValue(RottingLogBlock.AXIS, pState.getValue(RotatedPillarBlock.AXIS)));
                     pLevel.playSound(null, pPos, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS);
 
                 }
