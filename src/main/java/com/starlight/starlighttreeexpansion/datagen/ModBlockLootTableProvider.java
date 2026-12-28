@@ -72,6 +72,8 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
           this.dropOther(ModBlocks.STRIPPED_ROTTING_POPLAR_LOG.get(), ModItems.POPLAR_WOOD_CHUNK.get());
 
 //        //block models
+        this.dropSelf(ModBlocks.PALE_OAK_COBBLED_BLOCK.get());
+        this.dropSelf(ModBlocks.POPLAR_COBBLED_BLOCK.get());
         this.dropSelf(ModBlocks.APPLE_COBBLED_BLOCK.get());
         this.dropSelf(ModBlocks.ORANGE_COBBLED_BLOCK.get());
         this.dropSelf(ModBlocks.MANGROVE_COBBLED_BLOCK.get());

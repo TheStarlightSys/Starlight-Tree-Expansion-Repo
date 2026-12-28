@@ -56,6 +56,38 @@
   "block.starlighttreeexpansion.stripped_apple_log": "Stripped Apple Log Block",
   "block.starlighttreeexpansion.stripped_apple_wood": "Stripped Apple Wood Block",
 
+  "block.starlighttreeexpansion.orange_cobbled_block": "Cobbled Orange Block",
+  "block.starlighttreeexpansion.apple_cobbled_block": "Cobbled Apple Block",
+  "block.starlighttreeexpansion.jungle_cobbled_block": "Cobbled Jungle Block",
+  "block.starlighttreeexpansion.dark_oak_cobbled_block": "Cobbled Dark Oak Block",
+  "block.starlighttreeexpansion.crimson_stem_cobbled_block": "Cobbled Crimson Stem",
+  "block.starlighttreeexpansion.cherry_cobbled_block": "Cobbled Cherry Block",
+  "block.starlighttreeexpansion.birch_cobbled_block": "Cobbled Birch Block",
+  "block.starlighttreeexpansion.acacia_cobbled_block": "Cobbled Acacia Block",
+  "block.starlighttreeexpansion.warped_stem_cobbled_block": "Cobbled Warped Stem",
+  "block.starlighttreeexpansion.spruce_cobbled_block": "Cobbled Spruce Block",
+  "block.starlighttreeexpansion.oak_cobbled_block": "Cobbled Oak Block",
+  "block.starlighttreeexpansion.pale_oak_cobbled_block": "Cobbled Pale Oak Block",
+  "block.starlighttreeexpansion.poplar_cobbled_block": "Cobbled Poplar Block",
+  "block.starlighttreeexpansion.mangrove_cobbled_block": "Cobbled Mangrove Block",
+
+
+  "item.starlighttreeexpansion.orange_wood_chunk": "Orange Wood Chunk",
+  "item.starlighttreeexpansion.apple_wood_chunk": "Apple Wood Chunk",
+  "item.starlighttreeexpansion.poplar_wood_chunk": "Poplar Wood Chunk",
+  "item.starlighttreeexpansion.pale_oak_wood_chunk": "Pale Oak Wood Chunk",
+  "item.starlighttreeexpansion.acacia_wood_chunk": "Acacia Wood Chunk",
+  "item.starlighttreeexpansion.birch_wood_chunk": "Birch Wood Chunk",
+  "item.starlighttreeexpansion.cherry_wood_chunk": "Cherry Wood Chunk",
+  "item.starlighttreeexpansion.crimson_stem_chunk": "Crimson Stem Chunk",
+  "item.starlighttreeexpansion.dark_oak_wood_chunk": "Dark Oak Wood Chunk",
+  "item.starlighttreeexpansion.jungle_wood_chunk": "Jungle Wood Chunk",
+  "item.starlighttreeexpansion.mangrove_wood_chunk": "Mangrove Wood Chunk",
+  "item.starlighttreeexpansion.oak_wood_chunk": "Oak Wood Chunk",
+  "item.starlighttreeexpansion.spruce_wood_chunk": "Spruce Wood Chunk",
+  "item.starlighttreeexpansion.warped_stem_chunk": "Warped Stem Chunk",
+
+
   "item.starlighttreeexpansion.wood_handaxe": "Wooden Handaxe",
 
   "creativetab.starlighttreeexpansion.starlight_materials": "Starlight Materials"

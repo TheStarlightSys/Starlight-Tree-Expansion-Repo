@@ -71,6 +71,9 @@ public class ModModelProvider extends ModelProvider {
         blockModels.createTrivialCube(ModBlocks.ORANGE_COBBLED_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.MANGROVE_COBBLED_BLOCK.get());
 
+        blockModels.createTrivialCube(ModBlocks.PALE_OAK_COBBLED_BLOCK.get());
+        blockModels.createTrivialCube(ModBlocks.POPLAR_COBBLED_BLOCK.get());
+
         blockModels.createTrivialCube(ModBlocks.OAK_COBBLED_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.SPRUCE_COBBLED_BLOCK.get());
         blockModels.createTrivialCube(ModBlocks.WARPED_STEM_COBBLED_BLOCK.get());

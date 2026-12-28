@@ -8,10 +8,8 @@ import com.starlight.starlighttreeexpansion.worldgen.tree.ModTreeGrower;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
@@ -37,7 +35,19 @@ public class ModBlocks {
     private static final float stdExplosionResist = 1.5f;
 
     public static final DeferredBlock<Block> APPLE_COBBLED_BLOCK = registerFuelBlock("apple_cobbled_block",
-            () -> new Block(BlockBehaviour.Properties.of().setId(BlockItemIds.OAK_LOG.block())
+            () -> new Block(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "apple_cobbled_block")))
+                    .strength(stdStrength, stdExplosionResist)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.WOOD)), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
+
+    public static final DeferredBlock<Block> PALE_OAK_COBBLED_BLOCK = registerFuelBlock("pale_oak_cobbled_block",
+            () -> new Block(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "pale_oak_cobbled_block")))
+                    .strength(stdStrength, stdExplosionResist)
+                    .requiresCorrectToolForDrops()
+                    .sound(SoundType.WOOD)), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
+
+    public static final DeferredBlock<Block> POPLAR_COBBLED_BLOCK = registerFuelBlock("poplar_cobbled_block",
+            () -> new Block(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "poplar_cobbled_block")))
                     .strength(stdStrength, stdExplosionResist)
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.WOOD)), ContextIntProviders.COOKING_TIME_WOOD_BLOCKS);
