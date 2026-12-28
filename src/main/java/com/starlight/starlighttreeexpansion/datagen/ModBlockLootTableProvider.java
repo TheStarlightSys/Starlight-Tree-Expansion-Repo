@@ -2,14 +2,12 @@ package com.starlight.starlighttreeexpansion.datagen;
 
 import com.starlight.starlighttreeexpansion.block.ModBlocks;
 import com.starlight.starlighttreeexpansion.item.ModItems;
-import net.minecraft.client.data.models.BlockModelGenerators;
-import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.util.valueproviders.IntProvider;
-import net.minecraft.world.flag.FeatureFlagSet;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -21,6 +19,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.entries.UniformContainerBase;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.*;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
@@ -87,16 +86,16 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         this.dropSelf(ModBlocks.JUNGLE_COBBLED_BLOCK.get());
 
 
-        this.dropOtherMultiple(ModBlocks.STRIPPED_APPLE_LOG.get(), ModItems.APPLE_WOOD_CHUNK.get(), 4);
-        this.dropOtherMultiple(ModBlocks.APPLE_LOG.get(), ModItems.APPLE_WOOD_CHUNK.get(), 4);
-        this.dropOtherMultiple(ModBlocks.APPLE_WOOD.get(), ModItems.APPLE_WOOD_CHUNK.get(), 4);
-        this.dropOtherMultiple(ModBlocks.STRIPPED_APPLE_WOOD.get(), ModItems.APPLE_WOOD_CHUNK.get(), 4);
+        this.dropOtherMultipleExactNoFortune(ModBlocks.STRIPPED_APPLE_LOG.get(), ModItems.APPLE_WOOD_CHUNK.get(), 4);
+        this.dropOtherMultipleExactNoFortune(ModBlocks.APPLE_LOG.get(), ModItems.APPLE_WOOD_CHUNK.get(), 4);
+        this.dropOtherMultipleExactNoFortune(ModBlocks.APPLE_WOOD.get(), ModItems.APPLE_WOOD_CHUNK.get(), 4);
+        this.dropOtherMultipleExactNoFortune(ModBlocks.STRIPPED_APPLE_WOOD.get(), ModItems.APPLE_WOOD_CHUNK.get(), 4);
 
 
-        this.dropOtherMultiple(ModBlocks.STRIPPED_ORANGE_LOG.get(), ModItems.ORANGE_WOOD_CHUNK.get(), 4);
-        this.dropOtherMultiple(ModBlocks.ORANGE_LOG.get(), ModItems.ORANGE_WOOD_CHUNK.get(), 4);
-        this.dropOtherMultiple(ModBlocks.ORANGE_WOOD.get(), ModItems.ORANGE_WOOD_CHUNK.get(), 4);
-        this.dropOtherMultiple(ModBlocks.STRIPPED_ORANGE_WOOD.get(), ModItems.ORANGE_WOOD_CHUNK.get(), 4);
+        this.dropOtherMultipleExactNoFortune(ModBlocks.STRIPPED_ORANGE_LOG.get(), ModItems.ORANGE_WOOD_CHUNK.get(), 4);
+        this.dropOtherMultipleExactNoFortune(ModBlocks.ORANGE_LOG.get(), ModItems.ORANGE_WOOD_CHUNK.get(), 4);
+        this.dropOtherMultipleExactNoFortune(ModBlocks.ORANGE_WOOD.get(), ModItems.ORANGE_WOOD_CHUNK.get(), 4);
+        this.dropOtherMultipleExactNoFortune(ModBlocks.STRIPPED_ORANGE_WOOD.get(), ModItems.ORANGE_WOOD_CHUNK.get(), 4);
 
         this.dropSelf(ModBlocks.ORANGE_PLANKS.get());
         this.dropSelf(ModBlocks.APPLE_PLANKS.get());
@@ -130,7 +129,6 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         return this.createLeavesDrops(original, sapling, saplingChances).withPool(((LootPool.Builder)LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).when(doesNotHaveShearsOrSilkTouch())).add((LootPoolEntryContainer.Builder)((UniformContainerBase.Builder)this.applyExplosionCondition(original, LootItem.lootTableItem(fruit))).when(BonusLevelTableCondition.bonusLevelFlatChance(this.enchantments.getOrThrow(Enchantments.FORTUNE), new float[]{0.005F, 0.0055555557F, 0.00625F, 0.008333334F, 0.025F}))));
     }
 
-
     private LootItemCondition.Builder hasShearsOrSilkTouch() {
         return (new AnyOfCondition.Builder(new LootItemCondition.Builder[0])).or(this.hasShears()).or(this.hasSilkTouch());
     }
@@ -138,8 +136,16 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
     private LootItemCondition.Builder doesNotHaveShearsOrSilkTouch() {
         return this.hasShearsOrSilkTouch().invert();
     }
-    protected void dropOtherMultiple(Block block, ItemLike drop, int count) {
-        this.add(block, this.createSingleItemTable(drop, ContextIntProviders.exactly(count)));
+
+    protected void dropOtherMultipleExactNoFortune(Block block, ItemLike drop, int count) {
+
+        this.add(block, createSelfDropDispatchTable(block, this.hasCorrectTool(ItemTags.AXES), (LootPoolEntryContainer.Builder)this.applyExplosionDecay(block, ((UniformContainerBase.Builder)LootItem.lootTableItem(drop).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(count)))))));
+
+    }
+
+    protected Holder<LootItemCondition> hasCorrectTool(TagKey<Item> toolTag)
+    {
+        return Holder.direct(MatchTool.toolMatches(ItemPredicate.Builder.item().of(items, toolTag)).build());
     }
 
 }
