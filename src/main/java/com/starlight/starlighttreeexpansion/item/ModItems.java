@@ -120,6 +120,12 @@ public class ModItems {
     public static final DeferredItem<Item> APPLE_WOOD_CHUNK = ITEMS.register("apple_wood_chunk",
             () -> new Item(new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL).useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "apple_wood_chunk")))));
 
+    public static final DeferredItem<Item> POPLAR_WOOD_CHUNK = ITEMS.register("poplar_wood_chunk",
+            () -> new Item(new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL).useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "poplar_wood_chunk")))));
+
+    public static final DeferredItem<Item> PALE_OAK_WOOD_CHUNK = ITEMS.register("pale_oak_wood_chunk",
+            () -> new Item(new Item.Properties().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_SMALL).useItemDescriptionPrefix().setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, "pale_oak_wood_chunk")))));
+
 
     public static void register(IEventBus pEventBus){
         ITEMS.register(pEventBus);

@@ -143,6 +143,8 @@ public class ModModelProvider extends ModelProvider {
         itemModels.generateFlatItem(ModItems.APPLE_WOOD_CHUNK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.WARPED_STEM_CHUNK.get(), ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(ModItems.CRIMSON_STEM_CHUNK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.POPLAR_WOOD_CHUNK.get(), ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(ModItems.PALE_OAK_WOOD_CHUNK.get(), ModelTemplates.FLAT_ITEM);
 
     }
     public void createSeedlingBlockBlockNoItem(BlockModelGenerators blockModels, Block block) {
