@@ -24,6 +24,8 @@ public class ModTags {
     }
     public static class Items{
 
+        public static final TagKey<Item> WOOD_CHUNKS = createTag("wood_chunks");
+
         private static TagKey<Item> createTag(String name)
         {
             return ItemTags.create(Identifier.fromNamespaceAndPath(StarlightTreeExpansion.MOD_ID, name));
