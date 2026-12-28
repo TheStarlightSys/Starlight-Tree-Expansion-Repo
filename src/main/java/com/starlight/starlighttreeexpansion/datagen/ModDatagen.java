@@ -27,6 +27,7 @@ public class ModDatagen {
         var provider = pEvent.getReloadableLookupProvider();
 
         gen.addProvider(true, new ModBlockTagsProvider(packOut, provider));
+        gen.addProvider(true, new ModItemTagsProvider(packOut, provider));
 
         gen.addProvider(true, new ModModelProvider(packOut));
 
