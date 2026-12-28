@@ -37,17 +37,16 @@ public class ModDatagen {
         gen.addProvider(true, new ModModelProvider(packOut));
 
 
-
     }
     @SubscribeEvent
     public static void gatherDataRegistryEntries(GatherDataRegistryEntriesEvent pEvent)
     {
         pEvent.gatherFor(StarlightTreeExpansion.MOD_ID)
+                .add(Registries.FEATURE, ModFeatures::bootstrap)
+                .add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap)
+                .add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap)
+                .recipe(ModRecipeProvider::new)
                 .lootTable(new LootTableProvider.SubProviderEntry(ModBlockLootTableProvider::new, LootContextParamSets.BLOCK));
-
-        pEvent.add(Registries.FEATURE, ModFeatures::bootstrap);
-        pEvent.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
-        pEvent.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, ModBiomeModifiers::bootstrap);
 
     }
 }
